@@ -3,10 +3,9 @@ public class SistemaDomotico {
 
     private Lampadina[] lampadine;
     private int numeroLampadine;
-    private int massimoLampadine;
+    private static final int MASSIMO_LAMPADINE = 100;
 
     public SistemaDomotico() {
-        massimoLampadine = 100;
         lampadine = new Lampadina[100];
         numeroLampadine = 0;
     }
@@ -17,7 +16,6 @@ public class SistemaDomotico {
             massimo = 100;
         }
 
-        massimoLampadine = massimo;
         lampadine = new Lampadina[massimo];
         numeroLampadine = 0;
     }
@@ -28,7 +26,7 @@ public class SistemaDomotico {
             return false;
         }
 
-        if (numeroLampadine >= massimoLampadine) {
+        if (numeroLampadine >= MASSIMO_LAMPADINE) {
             return false;
         }
 
@@ -109,7 +107,7 @@ public class SistemaDomotico {
         for (int i = 0; i < numeroLampadine; i++) {
             if (lampadine[i].isAccesa()) {
                 potenzaTotale += lampadine[i].getPotenza()
-                        * lampadine[i].getLuminosita() / 100;
+                        * lampadine[i].getLuminosita() / 100.0;
             }
         }
 
