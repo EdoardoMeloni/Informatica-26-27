@@ -1,4 +1,3 @@
-
 public class SistemaDomotico {
 
     private Lampadina[] lampadine;
@@ -95,7 +94,9 @@ public class SistemaDomotico {
             lampadine[i].accendi();
         }
     }
+
     public void spegniTutte() {
+
         for (int i = 0; i < numeroLampadine; i++) {
             lampadine[i].spegni();
         }
@@ -106,7 +107,7 @@ public class SistemaDomotico {
 
         for (int i = 0; i < numeroLampadine; i++) {
             if (lampadine[i].isAccesa()) {
-                potenzaTotale += lampadine[i].getPotenza()
+                potenzaTotale += lampadine[i].getWattaggio()
                         * lampadine[i].getLuminosita() / 100.0;
             }
         }

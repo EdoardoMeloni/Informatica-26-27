@@ -1,10 +1,10 @@
-
 import graphics.Color;
 import graphics.Ellipse;
 
 public class Lampadina {
 
     private int potenza;
+    private int wattaggio;
     private int luminosita;
     private boolean accesa;
     private String nome;
@@ -13,13 +13,14 @@ public class Lampadina {
     private int y;
     private Ellipse lamp;
 
-    public Lampadina(int potenza, int x, int y) throws PotenzaNonValidaException {
+    public Lampadina(int potenza, int wattaggio, int x, int y) throws PotenzaNonValidaException {
 
         if (potenza < 1 || potenza > 100) {
             throw new PotenzaNonValidaException();
         }
 
         this.potenza = potenza;
+        this.wattaggio = wattaggio;
         this.luminosita = 100;
         this.x = x;
         this.y = y;
@@ -138,14 +139,27 @@ public class Lampadina {
         return potenza;
     }
 
+    public int getWattaggio() {
+        return wattaggio;
+    }
+
     public boolean isAccesa() {
         return accesa;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 
     @Override
     public String toString() {
         return "Lampadina{" +
                 " potenza = " + potenza +
+                ", wattaggio = " + wattaggio +
                 ", luminosita = " + luminosita +
                 ", accesa = " + accesa +
                 ", nome = '" + nome + '\'' +
