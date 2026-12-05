@@ -1,10 +1,1 @@
-47;405;60;false;Comodino camera da letto;giallo;100
-115;340;60;false;Lampadario camera da letto;giallo;100
-73;202;60;false;Luce bagno;giallo;100
-226;106;60;false;Luce Kappa cucina;giallo;100
-209;145;60;false;Luce cucina;giallo;100
-470;206;60;false;Piantana salotto;giallo;100
-380;213;60;false;Luce salotto;giallo;100
-383;150;60;false;Luce tavolo salotto;giallo;100
-328;403;60;false;Comodino 1 camera da letto viola;giallo;100
-213;403;60;false;Comodino 2 camera da letto viola;giallo;100
+
