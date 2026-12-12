@@ -12,7 +12,25 @@ public class Main {
     static String nomeCasa;
     static Path fileDati;
     static Picture immagineCasa;
-    static final String CARTELLA = "02_GRAFICA/ProgettoSimpleGraphics/ProgettoSimpleGraphics/";
+    static final String CARTELLA = trovaCartella();
+
+    static String trovaCartella() {
+
+        String[] possibili = {
+                "",
+                "ProgettoSimpleGraphics/",
+                "ProgettoSimpleGraphics/ProgettoSimpleGraphics/",
+                "02_GRAFICA/ProgettoSimpleGraphics/ProgettoSimpleGraphics/"
+        };
+
+        for (String p : possibili) {
+            if (Files.isDirectory(Paths.get(p + "case"))) {
+                return p;
+            }
+        }
+
+        return "";
+    }
 
     public static void main(String[] args) {
 
