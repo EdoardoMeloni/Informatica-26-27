@@ -155,6 +155,10 @@ public class Lampadina {
         return y;
     }
 
+    public void elimina() {
+        this.lamp.translate(-10000, 0);
+    }
+
     @Override
     public String toString() {
         return "Lampadina{" +

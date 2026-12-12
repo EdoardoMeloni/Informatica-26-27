@@ -1,8 +1,6 @@
-public class ColoreNonValidoException  extends Exception{
+public class ColoreNonValidoException extends Exception {
 
-    @Override
-    public String toString() {
-        return "colore invalido";
+    public ColoreNonValidoException() {
+        super("Colore non valido");
     }
-
 }

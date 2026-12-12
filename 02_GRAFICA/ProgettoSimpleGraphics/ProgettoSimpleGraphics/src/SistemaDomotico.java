@@ -5,14 +5,14 @@ public class SistemaDomotico {
     private static final int MASSIMO_LAMPADINE = 100;
 
     public SistemaDomotico() {
-        lampadine = new Lampadina[100];
+        lampadine = new Lampadina[MASSIMO_LAMPADINE];
         numeroLampadine = 0;
     }
 
     public SistemaDomotico(int massimo) {
 
         if (massimo < 1) {
-            massimo = 100;
+            massimo = MASSIMO_LAMPADINE;
         }
 
         lampadine = new Lampadina[massimo];
@@ -25,7 +25,7 @@ public class SistemaDomotico {
             return false;
         }
 
-        if (numeroLampadine >= MASSIMO_LAMPADINE) {
+        if (numeroLampadine >= lampadine.length) {
             return false;
         }
 
@@ -60,10 +60,13 @@ public class SistemaDomotico {
 
             if (lampadine[i].getNome().equals(nome)) {
 
+                lampadine[i].elimina();
+
                 for (int j = i; j < numeroLampadine - 1; j++) {
                     lampadine[j] = lampadine[j + 1];
                 }
 
+                lampadine[numeroLampadine - 1] = null;
                 numeroLampadine--;
 
                 return true;
@@ -71,6 +74,16 @@ public class SistemaDomotico {
         }
 
         return false;
+    }
+
+    public void svuota() {
+
+        for (int i = 0; i < numeroLampadine; i++) {
+            lampadine[i].elimina();
+            lampadine[i] = null;
+        }
+
+        numeroLampadine = 0;
     }
 
     public int getQuanteLampadine() {
