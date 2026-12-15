@@ -1,5 +1,6 @@
-import graphics.Picture;
 
+//MELONI, BELMOQUADDEM, SHIBBA
+import graphics.Picture;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
